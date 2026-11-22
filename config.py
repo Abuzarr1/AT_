@@ -94,10 +94,8 @@ def load_company(path: Path | None = None) -> dict:
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     # Always prefer SENDER_COMPANY from env/secrets over whatever is in the JSON file
     # This ensures Streamlit Cloud secrets override the example file defaults
-    if SENDER_COMPANY:
-        data["name"] = SENDER_COMPANY
-    else:
-        data.setdefault("name", "Abdullah Traders")
+    live_company = _secret("SENDER_COMPANY", "") or SENDER_COMPANY or "Abdullah Traders"
+    data["name"] = live_company
     for key in ("address", "phone", "email", "ntn", "strn", "ship_to"):
         data.setdefault(key, "")
     if not data.get("email"):

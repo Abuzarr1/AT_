@@ -1,11 +1,11 @@
 {
-  "name": "Your Company",
-  "address": "Street, City, COUNTRY",
-  "phone": "+00 000 0000000",
-  "email": "sales@example.com",
+  "name": "Abdullah Traders",
+  "address": "Lahore, Pakistan",
+  "phone": "+92 300 0000000",
+  "email": "sales@abdullah-traders.com.pk",
   "ntn": "",
   "strn": "",
-  "ship_to": "Your Company, Street, City, COUNTRY",
+  "ship_to": "Abdullah Traders, Lahore, Pakistan",
   "accent": "#EA7424",
-  "logo_text": "YC"
+  "logo_text": "AT"
 }
