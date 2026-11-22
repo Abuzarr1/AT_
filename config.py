@@ -92,11 +92,17 @@ def load_company(path: Path | None = None) -> dict:
 
     path = path or (COMPANY_FILE if COMPANY_FILE.exists() else COMPANY_EXAMPLE_FILE)
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    data.setdefault("name", SENDER_COMPANY)
+    # Always prefer SENDER_COMPANY from env/secrets over whatever is in the JSON file
+    # This ensures Streamlit Cloud secrets override the example file defaults
+    if SENDER_COMPANY:
+        data["name"] = SENDER_COMPANY
+    else:
+        data.setdefault("name", "Abdullah Traders")
     for key in ("address", "phone", "email", "ntn", "strn", "ship_to"):
         data.setdefault(key, "")
     if not data.get("email"):
-        data["email"] = "sales@abdullah-traders.com.pk"
+        data["email"] = IMAP_USER or "sales@abdullah-traders.com.pk"
     data.setdefault("accent", "#EA7424")
-    data.setdefault("logo_text", "".join(w[0] for w in data["name"].split()[:2]).upper() or "RFQ")
+    # Recompute logo_text from the final name (important after name override)
+    data["logo_text"] = "".join(w[0] for w in data["name"].split()[:2]).upper() or "AT"
     return data

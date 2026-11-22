@@ -47,8 +47,14 @@ def normalize_brand(raw: Optional[str]) -> Optional[str]:
     return config.BRAND_ALIASES.get(cleaned.lower(), cleaned)
 
 
+_SUPPLIERS_EXAMPLE = config.DATA_DIR / "suppliers.example.csv"
+
+
 def load_suppliers(path: Path | None = None) -> dict[str, SupplierList]:
     path = path or config.SUPPLIERS_FILE
+    # Fall back to example file on Streamlit Cloud (where real csv is gitignored)
+    if not path.exists() and _SUPPLIERS_EXAMPLE.exists():
+        path = _SUPPLIERS_EXAMPLE
     suppliers: dict[str, SupplierList] = {}
     if not path.exists():
         return suppliers
