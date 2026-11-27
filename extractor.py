@@ -89,7 +89,8 @@ def call_with_backoff(
 def get_llm(api_key: Optional[str] = None, model: Optional[str] = None):
     from langchain_groq import ChatGroq
 
-    key = api_key or config.GROQ_API_KEY
+    raw_key = api_key or config.GROQ_API_KEY or ""
+    key = str(raw_key).replace("\n", "").replace("\r", "").replace(" ", "").strip()
     if not key:
         raise MissingApiKeyError("GROQ_API_KEY is not set (.env or Streamlit secrets).")
     return ChatGroq(model=model or config.GROQ_MODEL, temperature=0, api_key=key)

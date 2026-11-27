@@ -28,12 +28,15 @@ SAMPLE_PATH = config.DATA_DIR / "sample_request.txt"
 
 
 def get_api_key() -> str:
+    key = ""
     try:
         if "GROQ_API_KEY" in st.secrets:
-            return st.secrets["GROQ_API_KEY"]
+            key = str(st.secrets["GROQ_API_KEY"])
     except Exception:  # noqa: BLE001
         pass
-    return config.GROQ_API_KEY
+    if not key:
+        key = str(config.GROQ_API_KEY)
+    return key.replace("\n", "").replace("\r", "").replace(" ", "").strip()
 
 
 def items_to_df(items: list[LineItem]) -> pd.DataFrame:

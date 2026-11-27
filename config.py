@@ -26,7 +26,7 @@ def _secret(key: str, default: str = "") -> str:
     return os.getenv(key, default)
 
 
-GROQ_API_KEY = _secret("GROQ_API_KEY", "")
+GROQ_API_KEY = _secret("GROQ_API_KEY", "").replace("\n", "").replace("\r", "").replace(" ", "").strip()
 GROQ_MODEL = _secret("GROQ_MODEL", "openai/gpt-oss-120b")
 SENDER_NAME = _secret("SENDER_NAME", "Abuzar Rashid")
 SENDER_COMPANY = _secret("SENDER_COMPANY", "Abdullah Traders")
