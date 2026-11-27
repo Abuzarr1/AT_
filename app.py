@@ -28,6 +28,8 @@ SAMPLE_PATH = config.DATA_DIR / "sample_request.txt"
 
 
 def get_api_key() -> str:
+    if st.session_state.get("custom_groq_key"):
+        return str(st.session_state["custom_groq_key"]).replace("\n", "").replace("\r", "").replace(" ", "").strip()
     key = ""
     try:
         if "GROQ_API_KEY" in st.secrets:
@@ -104,7 +106,18 @@ with st.sidebar:
     )
     company_profile = config.load_company()
     st.caption(f"Form company: {company_profile['name']} (edit data/company.json)")
-    st.markdown("**API key:** " + ("✅ found" if get_api_key() else "❌ missing"))
+    
+    current_key = get_api_key()
+    st.markdown("**API key:** " + ("✅ configured" if current_key else "❌ missing"))
+    custom_key = st.text_input(
+        "Override Groq Key (optional)",
+        value=st.session_state.get("custom_groq_key", ""),
+        type="password",
+        placeholder="gsk_...",
+        help="If your secret is invalid, paste your working key here directly.",
+    )
+    if custom_key:
+        st.session_state["custom_groq_key"] = custom_key.strip()
 
     # ---- supplier reply notifications (IMAP) ----
     st.markdown("---")

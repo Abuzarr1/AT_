@@ -35,6 +35,8 @@ SAMPLE = config.DATA_DIR / "sample_quote.txt"
 
 
 def get_api_key() -> str:
+    if st.session_state.get("custom_groq_key"):
+        return str(st.session_state["custom_groq_key"]).replace("\n", "").replace("\r", "").replace(" ", "").strip()
     key = ""
     try:
         if "GROQ_API_KEY" in st.secrets:
@@ -83,6 +85,15 @@ def load_sample() -> None:
 
 with st.sidebar:
     st.markdown("**API key:** " + ("✅ found" if get_api_key() else "❌ missing"))
+    custom_key_qp = st.text_input(
+        "Override Groq Key (optional)",
+        value=st.session_state.get("custom_groq_key", ""),
+        type="password",
+        placeholder="gsk_...",
+        key="qp_override_key",
+    )
+    if custom_key_qp:
+        st.session_state["custom_groq_key"] = custom_key_qp.strip()
     st.markdown(f"**Model:** `{config.GROQ_MODEL}`")
     st.markdown(f"**RFQs logged:** {len(known_references())}")
 
