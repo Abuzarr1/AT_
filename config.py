@@ -98,6 +98,10 @@ def load_company(path: Path | None = None) -> dict:
     data["name"] = live_company
     for key in ("address", "phone", "email", "ntn", "strn", "ship_to"):
         data.setdefault(key, "")
+    if not data.get("address"):
+        data["address"] = "12/A Block E Phase 1 Muhaffiz Town, Canal Bank, Lahore, PAKISTAN"
+    if not data.get("ship_to"):
+        data["ship_to"] = "12/ A Block E Phase 1 Muhaffiz town Canal Bank Lahore. Abdullah Traders, Lahore, Pakistan"
     if not data.get("phone") or data.get("phone") == "+92 300 0000000":
         data["phone"] = _secret("SENDER_PHONE", "") or "+92 300 4766329"
     if not data.get("email"):
